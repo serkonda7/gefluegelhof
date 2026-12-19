@@ -4,6 +4,8 @@ Einfache statische Website (reines HTML + eine CSS-Datei, kein Build-Schritt, ke
 
 ## Dateien
 
+Die Website liegt im Ordner `page/`:
+
 - `index.html` – Startseite (Produkte, Hühner, Hofladen, Verkaufswagen, Verkaufsautomaten, Anfahrt, Kontakt)
 - `impressum.html`, `datenschutz.html` – Rechtstexte
 - `404.html` – Fehlerseite (nutzt absolute Pfade `/assets/...`; bei Betrieb unter einem Projekt-Unterpfad `user.github.io/repo/` diese Pfade um `/repo` ergänzen)
@@ -17,7 +19,7 @@ Alle Links auf den Seiten sind relativ, die Seite funktioniert also unter einem 
 ## Veröffentlichen mit GitHub Pages
 
 1. Repository auf GitHub anlegen und die Dateien in den Branch `main` pushen.
-2. Im Repository: **Settings → Pages → Build and deployment → Source: „Deploy from a branch“**, Branch `main`, Ordner `/ (root)`.
+2. Im Repository: **Settings → Pages → Build and deployment → Source: „Deploy from a branch“**, Branch `main`, Ordner `/page`.
 3. Nach kurzer Zeit ist die Seite unter `https://<benutzer>.github.io/<repo>/` erreichbar.
 
 ### Eigene Domain gabels-gefluegelhof.de
@@ -28,7 +30,7 @@ Die Domain löst aktuell **nicht auf**. Deshalb wurde die Datei `CNAME` bewusst 
    - A-Records für die Apex-Domain: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - optional AAAA-Records laut [GitHub-Dokumentation](https://docs.github.com/de/pages/configuring-a-custom-domain-for-your-github-pages-site) (IPv6-Adressen dort nachschlagen)
    - für `www`: ein CNAME-Eintrag auf `<benutzer>.github.io`
-2. Im Repository eine Datei `CNAME` mit dem Inhalt `gabels-gefluegelhof.de` anlegen (oder die Domain unter Settings → Pages eintragen).
+2. Im Repository eine Datei `page/CNAME` mit dem Inhalt `gabels-gefluegelhof.de` anlegen (oder die Domain unter Settings → Pages eintragen).
 3. Unter Settings → Pages „Enforce HTTPS“ aktivieren.
 
 ## Offene Platzhalter (TODO)
@@ -36,7 +38,7 @@ Die Domain löst aktuell **nicht auf**. Deshalb wurde die Datei `CNAME` bewusst 
 Alle fehlenden Angaben sind im Quelltext mit `<!-- TODO: ... -->` markiert. Finden mit:
 
 ```
-grep -rn TODO .
+grep -rn TODO page
 ```
 
 Zu ergänzen sind:
