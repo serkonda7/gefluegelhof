@@ -1,0 +1,16 @@
+{
+  "name": "gabels-google-maps",
+  "private": true,
+  "type": "module",
+  "description": "Syncs the vending machine listings in locations.toml with Google Maps (Google Business Profile)",
+  "scripts": {
+    "gbp": "bun src/index.ts",
+    "check": "bun src/index.ts check",
+    "sync": "bun src/index.ts sync",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5"
+  }
+}

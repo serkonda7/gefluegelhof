@@ -1,0 +1,269 @@
+/* Gabel's Geflügelhof – Stylesheet (ohne externe Ressourcen) */
+
+:root {
+  --cream: #fbf5e6;
+  --cream-dark: #f2e8cf;
+  --red: #c81f27;
+  --red-dark: #9f141b;
+  --yolk: #f7d23a;
+  --yolk-dark: #d9a90c;
+  --brown: #3b2a1d;
+  --brown-soft: #5b4636;
+  --white: #fffdf7;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(59, 42, 29, .12);
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-head: "Fredoka", "Arial Rounded MT Bold", "Nunito", system-ui, sans-serif;
+}
+
+/* Fredoka – SIL Open Font License, siehe assets/fonts/OFL.txt (lokal eingebunden, kein externer Abruf) */
+@font-face {
+  font-family: "Fredoka";
+  src: url("../fonts/Fredoka.ttf") format("truetype");
+  font-weight: 300 700;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+img, svg { max-width: 100%; height: auto; }
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  color: var(--red-dark);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 .6em;
+}
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+h3 { font-size: 1.3rem; }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--red); text-underline-offset: .15em; }
+a:hover { color: var(--red-dark); }
+
+:focus-visible {
+  outline: 3px solid var(--yolk-dark);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--red-dark);
+  color: var(--white);
+  padding: .6rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus { left: 0; }
+
+.container { width: min(100% - 2rem, 62rem); margin-inline: auto; }
+.container.narrow { width: min(100% - 2rem, 44rem); }
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--red-dark);
+  color: var(--cream);
+  box-shadow: var(--shadow);
+}
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  padding-block: .5rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  color: var(--cream);
+  text-decoration: none;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: var(--yolk);
+}
+.brand:hover { color: #fbe06e; }
+.brand img { width: auto; }
+.brand img { width: 2.5rem; height: 2.5rem; }
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem .25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-list a {
+  display: block;
+  padding: .35rem .6rem;
+  color: var(--cream);
+  text-decoration: none;
+  border-radius: 999px;
+  font-size: .95rem;
+}
+.nav-list a:hover { background: rgba(251, 245, 230, .18); color: var(--white); }
+.site-header :focus-visible { outline-color: var(--yolk); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: .8rem 1.6rem;
+  border-radius: 999px;
+  background: var(--yolk);
+  color: var(--brown);
+  font-weight: bold;
+  text-decoration: none;
+  border: 2px solid var(--yolk);
+  transition: background .2s, transform .2s;
+}
+.btn:hover { background: #fbe06e; color: var(--brown); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--red-dark); border-color: var(--red); }
+.btn-outline:hover { background: var(--red); color: var(--white); }
+
+/* Hero – im Stil des Eier-Automat-Schilds: rot mit gelber Schrift */
+.hero {
+  background: var(--red);
+  color: var(--cream);
+  text-align: center;
+  padding: 2.5rem 0 3rem;
+  border-bottom: 6px solid var(--yolk);
+}
+.sign {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem 1.25rem;
+  color: var(--yolk);
+  margin-bottom: .75rem;
+}
+.sign-name {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  transform: skewX(-10deg) rotate(-6deg);
+  border-bottom: 3px solid var(--yolk);
+  border-radius: 0 0 40% 10%;
+  padding: 0 .3em .05em;
+  line-height: 1.1;
+}
+.sign-hen { width: clamp(5.5rem, 14vw, 8.25rem); height: auto; }
+.sign-main { font-size: clamp(2.6rem, 9vw, 4.5rem); letter-spacing: .01em; }
+.hero .tagline {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 3.5vw, 1.7rem);
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+.hero .sub { margin-bottom: 1.75rem; color: var(--cream); }
+.hero :focus-visible { outline-color: var(--yolk); }
+
+/* Sections */
+section { padding: 3.5rem 0; }
+section:nth-of-type(even) { background: var(--cream-dark); }
+.section-intro { max-width: 40rem; }
+
+.cards {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin-top: 1.5rem;
+}
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border-top: 5px solid var(--yolk);
+}
+.card img { width: 4.5rem; height: 4.5rem; margin-bottom: .5rem; }
+.card p:last-child { margin-bottom: 0; }
+
+.info-box {
+  background: var(--white);
+  border-left: 5px solid var(--red);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow);
+  margin-block: 1.25rem;
+}
+.info-box h3 { margin-bottom: .4em; }
+.info-box p:last-child { margin-bottom: 0; }
+
+address { font-style: normal; }
+
+.two-col { display: grid; gap: 1.5rem; }
+@media (min-width: 48rem) {
+  .two-col { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+table { border-collapse: collapse; width: 100%; background: var(--white); }
+th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--cream-dark); }
+th { background: var(--red); color: var(--white); }
+
+.phone-big {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  font-weight: bold;
+  color: var(--red-dark);
+  text-decoration: none;
+  margin-block: .25rem 1rem;
+}
+.phone-big:hover { text-decoration: underline; }
+.center { text-align: center; }
+
+/* Footer */
+.site-footer {
+  background: var(--red-dark);
+  color: var(--cream);
+  padding: 2rem 0;
+  font-size: .95rem;
+}
+.site-footer a { color: var(--cream); }
+.site-footer a:hover { color: var(--yolk); }
+.site-footer ul { list-style: none; display: flex; gap: 1.25rem; padding: 0; margin: .5rem 0 0; }
+.site-footer :focus-visible { outline-color: var(--yolk); }
+
+/* Rechtstexte / 404 */
+.legal { padding: 2.5rem 0 4rem; }
+.legal h2 { font-size: 1.4rem; margin-top: 2rem; }
+.legal-page, .error-page { background: var(--cream); }
+.error-page { text-align: center; padding: 4rem 0; }
+.error-page img { width: 7rem; height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

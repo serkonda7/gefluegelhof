@@ -1,0 +1,74 @@
+# Google Maps / Google Business Profile data for Gabel’s Geflügelhof.
+#
+# Source of truth for the vending machine listings. Edit here, then run
+#   bun run check          # read-only: compare with Google
+#   bun run sync           # dry run (Google validates the changes server-side)
+#   bun run sync --apply   # actually create / update the listings
+#
+# Values marked TODO block a listing from being created or updated.
+
+# ---------------------------------------------------------------------------
+# General business data (shared by all listings unless a machine overrides it)
+# ---------------------------------------------------------------------------
+[business]
+name = "Gabel’s Geflügelhof"
+owner = "Gerhard Gabel"
+phone = "+49 6298 2999"
+# Must resolve when Google checks it. The domain does not resolve yet (see
+# README.md) – leave empty until it does, or Google may reject the update.
+website = ""
+language_code = "de"
+region_code = "DE"
+administrative_area = "Baden-Württemberg"
+
+[business.address]
+street = "Längstalstraße 16"
+postal_code = "74219"
+locality = "Möckmühl"
+sublocality = "Bittelbronn"
+
+# ---------------------------------------------------------------------------
+# Defaults for every vending machine listing
+# ---------------------------------------------------------------------------
+[defaults]
+# Google requires the real-world name as shown on the machine – do not append
+# the town (“Gabel’s Eier-Automat Roigheim”) unless the sign says so.
+title = "Gabel’s Eier-Automat"
+# Category IDs: find them with `bun run gbp categories Eier`.
+# `check` verifies that these IDs exist.
+primary_category = "gcid:egg_supplier"
+additional_categories = []
+description = "Frische Eier aus Bodenhaltung und hausgemachte Nudeln vom Geflügelhof Gabel in Möckmühl-Bittelbronn – direkt am Automaten."
+# Opening hours: "24/7", or a table like
+#   [defaults.hours]
+#   monday = ["06:00-22:00"]
+#   saturday = ["07:00-12:00", "14:00-20:00"]
+# Leave out to not manage hours at all.
+# TODO: confirm access times, then set hours = "24/7" (or a table).
+
+# ---------------------------------------------------------------------------
+# Vending machines. `id` becomes the Google store code and is how listings
+# are matched – never change it after a listing has been created.
+# ---------------------------------------------------------------------------
+[[machines]]
+id = "AUTOMAT-BITTELBRONN"
+street = "TODO Straße Hausnummer"
+postal_code = "74219"
+locality = "Möckmühl"
+sublocality = "Bittelbronn"
+# Optional, pins the marker exactly (e.g. right-click in Google Maps → copy):
+# latitude = 49.0
+# longitude = 9.0
+
+[[machines]]
+id = "AUTOMAT-ROIGHEIM"
+street = "TODO Straße Hausnummer"
+postal_code = "74255"
+locality = "Roigheim"
+
+[[machines]]
+id = "AUTOMAT-ALLFELD"
+street = "TODO Straße Hausnummer"
+postal_code = "74842"
+locality = "Billigheim"
+sublocality = "Allfeld"
