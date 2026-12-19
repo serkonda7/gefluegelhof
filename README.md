@@ -19,8 +19,8 @@ Alle Links auf den Seiten sind relativ, die Seite funktioniert also unter einem 
 ## Veröffentlichen mit GitHub Pages
 
 1. Repository auf GitHub anlegen und die Dateien in den Branch `main` pushen.
-2. Im Repository: **Settings → Pages → Build and deployment → Source: „Deploy from a branch“**, Branch `main`, Ordner `/page`.
-3. Nach kurzer Zeit ist die Seite unter `https://<benutzer>.github.io/<repo>/` erreichbar.
+2. Im Repository: **Settings → Pages → Build and deployment → Source: „GitHub Actions“**.
+3. Der Workflow `.github/workflows/publish.yml` veröffentlicht den Ordner `page/` bei jedem Push auf `main` (und manuell über „Run workflow“). Nach kurzer Zeit ist die Seite unter `https://<benutzer>.github.io/<repo>/` erreichbar.
 
 ### Eigene Domain gabels-gefluegelhof.de
 
